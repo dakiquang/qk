@@ -104,14 +104,15 @@ Khi không có terminal, ví dụ khi một agent trong khung chat chạy lệnh
 
 ### Khôi phục run dừng giữa chừng
 
-1. Chắc chắn không còn gì đang chạy:
-   - `qk brief` hiện `stopped at <stage> (runner gone)`: `run.lock` trống và runner đã chết.
-   - `pgrep -fl -- "<id>"` không in gì. Id của run có trong dòng lệnh của mọi agent qua thư mục run của nó, và trong `qk run approve|resume <id>`.
-   - `lsof +D <worktree>` không in gì. Lệnh do agent khởi chạy, như bộ test, không mang id của run và có thể còn chạy sau khi agent đã dừng.
+1. Xác minh runner **và mọi writer nó khởi chạy** đã dừng trước khi abort hay commit. `qk run abort` không dừng các tiến trình đó.
+   - `qk brief` hiện `stopped at <stage> (runner gone)` chỉ có nghĩa là `run.lock` đã trống.
+   - Dùng `pgrep -fl -- "<id>"` và `lsof +D <worktree>` để tìm agent hoặc lệnh còn dùng worktree. **Kết quả trống không chứng minh đã hết writer:** tiến trình con có thể đổi thư mục, đóng file, rồi ghi vào worktree sau.
+   - Xác định PID/process group của agent và các lệnh con từ nhật ký runtime của run cùng `ps -axo pid,ppid,pgid,command`. Theo dõi những tiến trình đã xác định kể cả khi tiến trình cha đã chết; lệnh con có thể không mang id của run.
+   - Chờ writer đã xác định chạy xong, hoặc chỉ dừng tiến trình bạn sở hữu hay được phép dừng; xác nhận chúng đã thoát. Không dùng `pkill` khớp rộng.
 
-   Nếu còn gì đang chạy, dừng ở đây và chờ nó xong, hoặc tự dừng nó.
-2. `qk run abort <id>`. Lệnh giữ lại nhánh và worktree, và in đường dẫn worktree.
-3. Xem lại các thay đổi chưa commit trong worktree: `git -C <worktree> status --untracked-files=all` và `git -C <worktree> diff`. Chỉ commit chúng trên một nhánh local mà bạn chấp nhận, ví dụ nhánh `qk/…` của run mà worktree đang ở. Chưa push.
+   Nếu không xác định được agent và các writer con, giữ nguyên worktree và nhờ người vận hành phiên gốc xác định chúng. Không abort, commit hay khởi động writer mới chỉ vì các lệnh tìm kiếm không in gì.
+2. Khi các writer đã dừng, chạy `qk run abort <id>`. Lệnh giữ lại nhánh và worktree, và in đường dẫn worktree.
+3. Xem cả phần staged, unstaged và untracked: `git -C <worktree> status --untracked-files=all`, `git -C <worktree> diff --cached` và `git -C <worktree> diff`. Chỉ commit các thay đổi đã review trên một nhánh local mà bạn chấp nhận, ví dụ nhánh `qk/…` của run. Chưa push.
 4. Trước mọi lần push, kiểm lại: chạy các lệnh trong khối `qk-verify` của `approved-plan.md` từ gốc worktree, và cho người review thay đổi. Chỉ tự push hoặc mở PR sau bước đó.
 
 ## Tài khoản publish

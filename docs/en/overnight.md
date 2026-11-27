@@ -104,14 +104,15 @@ Without a terminal, for example when an agent in a chat runs the commands for yo
 
 ### Recovering a run stopped mid-stage
 
-1. Make sure nothing still runs:
-   - `qk brief` shows `stopped at <stage> (runner gone)`: `run.lock` is free and the runner is gone.
-   - `pgrep -fl -- "<id>"` prints nothing. The run id is in every agent's command line through its run directory, and in `qk run approve|resume <id>`.
-   - `lsof +D <worktree>` prints nothing. A command an agent started, such as a test suite, does not carry the run id and can outlive its agent.
+1. Establish that the runner **and all writers it started** have exited before aborting or committing. `qk run abort` does not stop those processes.
+   - `qk brief` showing `stopped at <stage> (runner gone)` means only that `run.lock` is free.
+   - Use `pgrep -fl -- "<id>"` and `lsof +D <worktree>` to look for agents and commands still using the worktree. **Empty output is not proof that no writer remains:** a child can change directory, close its files, then write to the worktree later.
+   - Identify the agent's PID/process group and its child commands from the run's runtime logs and `ps -axo pid,ppid,pgid,command`. Follow the known processes even when the parent is gone; a child may not carry the run id.
+   - Wait for known writers to finish, or stop only processes you own or have permission to stop; confirm they have exited. Do not use a broad `pkill`.
 
-   If anything still runs, stop here and wait for it, or stop it yourself.
-2. `qk run abort <id>`. It keeps the branch and the worktree, and prints the worktree path.
-3. Review the uncommitted changes in the worktree: `git -C <worktree> status --untracked-files=all` and `git -C <worktree> diff`. Commit them only on a local branch you approve, for example the run's `qk/…` branch that the worktree is on. Do not push yet.
+   If you cannot account for the agent and its child writers, leave the worktree untouched and ask the original operator to identify them. Do not abort, commit or start another writer on the strength of empty searches.
+2. Once the writers are stopped, run `qk run abort <id>`. It keeps the branch and the worktree, and prints the worktree path.
+3. Review staged, unstaged and untracked changes: `git -C <worktree> status --untracked-files=all`, `git -C <worktree> diff --cached` and `git -C <worktree> diff`. Commit only the changes you reviewed on a local branch you approve, for example the run's `qk/…` branch. Do not push yet.
 4. Before any push, check again: run the commands in the `qk-verify` block of `approved-plan.md` from the worktree root, and have the change reviewed. Push or open the PR by hand only after that.
 
 ## Publishing account

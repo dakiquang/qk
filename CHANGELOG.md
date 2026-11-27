@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Clarify manual recovery: empty process/file searches do not prove child writers have exited; inspect known
+  processes before aborting, and review staged as well as unstaged and untracked changes before salvaging.
+
 ## [0.12.0] - 2026-11-27
 
 ### Added
