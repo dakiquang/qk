@@ -1,5 +1,7 @@
 # qk
 
+[![skills.sh](https://skills.sh/b/dakiquang/qk)](https://skills.sh/dakiquang/qk)
+
 **Bộ agent skill cho Claude Code, Codex và omp giữ quyền quyết định ở bạn: lập plan, triển khai, kiểm chứng và review code do AI viết, với bằng chứng kiểm được.**
 
 [English](README.md) · [Tài liệu](docs/vi/README.md) · [Changelog](CHANGELOG.md)
