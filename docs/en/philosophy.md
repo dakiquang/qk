@@ -26,7 +26,7 @@ Every report ends with four lines in this order: **Done**, **Evidence**, **Not v
 | Make | [cook](skills/qk-cook.md), [plan](skills/qk-plan.md) (create, revise), [release-notes](skills/qk-release-notes.md) |
 | Check | [test](skills/qk-test.md), [plan](skills/qk-plan.md) (audit), [debug](skills/qk-debug.md), [dogfood](skills/qk-dogfood.md) |
 | Hand over work, not authority | [handoff](skills/qk-handoff.md), [agent-coord](skills/qk-agent-coord.md) |
-| Carry out authority you granted | [commit](skills/qk-commit.md), [prefs](skills/qk-prefs.md) |
+| Carry out authority you granted | [commit](skills/qk-commit.md), [prefs](skills/qk-prefs.md), [morning](skills/qk-morning.md) (records only the choices you state) |
 
 Skills never call each other; each one names the next command and you decide whether to run it.
 

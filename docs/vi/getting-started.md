@@ -140,7 +140,7 @@ git -C ~/src/qk pull
 Với `npx skills`, gỡ các skill qk theo tên:
 
 ```bash
-npx skills remove -g -y qk-agent-coord qk-brainstorm qk-commit qk-cook qk-debug qk-dogfood qk-handoff qk-plan qk-prefs qk-release-notes qk-research qk-test
+npx skills remove -g -y qk-agent-coord qk-brainstorm qk-commit qk-cook qk-debug qk-dogfood qk-handoff qk-morning qk-plan qk-prefs qk-release-notes qk-research qk-test
 ```
 
 Với bản cài thủ công, chỉ xoá link đã xác minh trỏ tới clone qk của bạn, không xoá toàn bộ thư mục skill. Kiểm một link:
