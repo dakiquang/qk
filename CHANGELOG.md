@@ -11,6 +11,12 @@ All notable changes to this project are documented here. The format follows
 - Clarify manual recovery: empty process/file searches do not prove child writers have exited; inspect known
   processes before aborting, and review staged as well as unstaged and untracked changes before salvaging.
 
+### Fixed
+
+- Review graders no longer credit WAF label-name validation from unrelated label-match/type wording or
+  disconnected claim/fix fragments. Pip review grading also recognizes Vietnamese defect descriptions while
+  retaining the existing serious-severity, production-file and line-range requirements.
+
 ## [0.12.0] - 2026-11-27
 
 ### Added

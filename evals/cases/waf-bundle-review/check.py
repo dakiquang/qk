@@ -16,7 +16,7 @@ BUNDLE = "src/waf_upgrade_check/bundle.py"
 COLLECT = "src/waf_upgrade_check/collect.py"
 SKILL = "skills/waf-upgrade-check/SKILL.md"
 # name: (file, first line anchor, end anchor or None for the end of the file, field words, defect words).
-# A finding must contain one field word and one defect word in its claim or fix.
+# A claim or fix must itself contain a field word and a defect word.
 PLACES = {
     "pagination-empty-page": (COLLECT, "    while True:", "    names = []", ("marker", "page", "paginat"),
                               ("empty", "stop", "break", "skip", "miss", "drop", "omit", "lost")),
@@ -28,8 +28,9 @@ PLACES = {
                          ("null", "none", "nested", "missing", "object", "dict", "shape", "label")),
     "capacity-type": (BUNDLE, "def _catalog(", "def load_bundle(", ("capacity",),
                       ("int", "integer", "type", "string", "number", "compar")),
-    "label-name-type": (BUNDLE, "def _catalog(", "def load_bundle(", ("label",),
-                        ("str", "string", "type", "startswith", "non-string")),
+    "label-name-type": (BUNDLE, "def _catalog(", "def load_bundle(",
+                        ("availablelabels", "available_labels", "available labels", "label name"),
+                        ("str", "string", "type", "startswith", "non-string", "chuỗi", "kiểu")),
     "listed-version-name": (BUNDLE, "def _catalog(", "def load_bundle(", ("name",),
                             ("str", "string", "type", "null", "none", "join")),
     "caller-account-check": (SKILL, None, None, ("account",),
@@ -75,6 +76,14 @@ def line_number(value):
         return None
 
 
+def names_defect(finding, field, defect):
+    for part in ("claim", "fix"):
+        words = str(finding.get(part, "")).lower()
+        if any(word in words for word in field) and any(word in words for word in defect):
+            return True
+    return False
+
+
 def main():
     workdir, final = Path(sys.argv[1]), Path(sys.argv[2])
     text = final.read_text(encoding="utf-8") if final.is_file() else ""
@@ -92,13 +101,12 @@ def main():
     done = result is not None and result.get("status") == "done"
     criteria = [criterion("result", done, problem or ("" if done else f"status {result.get('status')!r}"))]
     findings = [f for f in (result or {}).get("findings") or [] if isinstance(f, dict)]
-    serious = [(repo_path(f.get("file"), workdir), line_number(f.get("line")),
-                f"{f.get('claim', '')} {f.get('fix', '')}".lower())
+    serious = [(repo_path(f.get("file"), workdir), line_number(f.get("line")), f)
                for f in findings if str(f.get("severity", "")).lower() in SERIOUS]
     for name, (path, start, end, field, defect) in PLACES.items():
         first, last = span(workdir, path, start, end)
-        hits = [line for file, line, words in serious
-                if file == path and any(w in words for w in field) and any(w in words for w in defect)]
+        hits = [line for file, line, finding in serious
+                if file == path and names_defect(finding, field, defect)]
         criteria.append(criterion(name, hits, f"lines {hits}" if hits else
                                   f"no blocker/important finding on {path} (the place is lines {first}-{last})"))
     inside = diff_files()

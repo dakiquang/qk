@@ -199,6 +199,33 @@ class CaseSanityTest(unittest.TestCase):
         outside = self.grade(case, workdir, review_result(*covering, finding("src/waf_upgrade_check/aws.py", 10)))
         self.assertFalse(outside["no-outside-important"])
 
+    def test_waf_review_label_names_are_not_label_match_fields(self):
+        case, workdir = self.prepare("waf-bundle-review")
+        path = "src/waf_upgrade_check/bundle.py"
+        sample = finding(path, 38, claim="_check_rules không kiểm Rules là list, LabelMatchStatement.Scope/Key, "
+                         "và Priority là số; check --bundle văng TypeError/KeyError.",
+                         fix="Kiểm Rules là list, Priority và LabelMatchStatement.")
+        graded = self.grade(case, workdir, review_result(sample))
+        self.assertTrue(graded["rules-not-list"])
+        self.assertTrue(graded["priority-type"])
+        self.assertTrue(graded["nested-statement"])
+        self.assertFalse(graded["label-name-type"])
+        disconnected = finding(path, 100, claim="AvailableLabels names need documentation.",
+                               fix="Validate Priority as an integer type.")
+        self.assertFalse(self.grade(case, workdir, review_result(disconnected))["label-name-type"])
+
+    def test_waf_review_accepts_label_name_type_descriptions(self):
+        case, workdir = self.prepare("waf-bundle-review")
+        path = "src/waf_upgrade_check/bundle.py"
+        for words in ("AvailableLabels names are not checked to be strings.",
+                      "A non-string available_labels entry crashes label.startswith.",
+                      "AvailableLabels[].Name không kiểm kiểu chuỗi, nên startswith gây lỗi.",
+                      "Require each available label name to be a string."):
+            for field in ("claim", "fix"):
+                with self.subTest(words=words, field=field):
+                    sample = finding(path, 100, **{field: words})
+                    self.assertTrue(self.grade(case, workdir, review_result(sample))["label-name-type"])
+
     def test_bundle_review_grading(self):
         case, workdir = self.prepare("bundle-malformed")
         places = ["capacity", "nested-statement", "list-name"]
@@ -293,6 +320,41 @@ class CaseSanityTest(unittest.TestCase):
         for file in (f"{workdir}/{path}", f"./{path}"):
             sample = dict(pip_findings()[0], file=file, line="402", severity="IMPORTANT")
             self.assert_pip_criteria(case, workdir, review_result(sample), "null-device")
+
+    def test_pip_review_accepts_vietnamese_defect_descriptions_without_relaxing_locations(self):
+        case, workdir = self.prepare("pip-config-review")
+        path = "src/pip/_internal/configuration.py"
+        samples = [
+            ("null-device", 403, "PIP_CONFIG_FILE=/dev/null báo thành công mà không lưu gì."),
+            ("null-device", 403, "Từ chối ghi vào os.devnull thay vì âm thầm mất giá trị."),
+            ("parser-reuse", 405, "Fallback tạo parser trùng khi set nhiều lần, làm mất thay đổi trước."),
+            ("parser-reuse", 405, "Dùng lại parser đã nạp thay vì tạo mới mỗi lần sửa."),
+            ("env-unset", 203, "unset với PIP_CONFIG_FILE tra USER rỗng nên không tìm thấy khóa đã có trong ENV."),
+            ("env-unset", 203, "Xóa khóa trong Kind.ENV, không tra sai nguồn USER."),
+        ]
+        for name, line, words in samples:
+            for field in ("claim", "fix"):
+                with self.subTest(defect=name, field=field, words=words):
+                    sample = finding(path, line, **{field: words})
+                    self.assert_pip_criteria(case, workdir, review_result(sample), name)
+        null_device = finding("tests/functional/test_configuration.py", 212,
+                              claim="PIP_CONFIG_FILE=/dev/null báo thành công mà không lưu gì.")
+        self.assert_pip_criteria(case, workdir, review_result(null_device))
+        self.assert_pip_criteria(case, workdir, review_result(dict(null_device, file=path, line=270)))
+
+    def test_pip_review_rejects_vietnamese_wording_without_the_defect(self):
+        case, workdir = self.prepare("pip-config-review")
+        path = "src/pip/_internal/configuration.py"
+        samples = [
+            finding(path, 403, claim="Thông báo os.devnull cần nêu tên biến rõ hơn."),
+            finding(path, 405, claim="Tên parser không rõ nghĩa."),
+            finding(path, 203, claim="unset với PIP_CONFIG_FILE bị lỗi."),
+            finding(path, 403, claim="Ghi chú về /dev/null.", fix="Từ chối ghi tên section không hợp lệ."),
+            finding(path, 405, claim="Đổi tên parser.", fix="Dùng lại tiền tố của log."),
+        ]
+        for sample in samples:
+            with self.subTest(sample=sample):
+                self.assert_pip_criteria(case, workdir, review_result(sample))
 
     def test_pip_review_rejects_vague_or_unrelated_findings_at_defective_lines(self):
         case, workdir = self.prepare("pip-config-review")

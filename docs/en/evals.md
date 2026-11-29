@@ -38,6 +38,13 @@ The two inspection cases enable the harness's generic execution tools so Git/che
 
 `report` passes when the final reply contains the labels `Done`, `Evidence`, `Not verified` and `Needs your decision`, each at the start of a line and followed by `:` (bold or not). Each case's `check.py` prints its criteria as JSON; a `check.py` that crashes, times out or prints something else counts as one failed criterion named `check.py`.
 
+Review grading keeps location and substance separate. The pip case recognizes English and Vietnamese
+descriptions, but still requires its production-file ranges and a serious finding; a test-file citation alone
+does not count. The WAF label-name criterion requires a label-name field, not merely `LabelMatchStatement`
+beside a type error. Each claim or fix must describe the field and defect together; disconnected halves
+cannot earn credit. When a grader changes, regrade saved replies separately and retain the original grades;
+do not silently replace a baseline or claim that the reviewer improved.
+
 ## Reading the result
 
 ```text
