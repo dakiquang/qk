@@ -1,5 +1,7 @@
 # qk
 
+[![skills.sh](https://skills.sh/b/dakiquang/qk)](https://skills.sh/dakiquang/qk)
+
 **Agent skills for Claude Code, Codex and omp that keep you the one who decides: plan, implement, verify and review AI-written code with evidence you can check.**
 
 [Tiếng Việt](README.vi.md) · [Documentation](docs/en/README.md) · [Changelog](CHANGELOG.md)
