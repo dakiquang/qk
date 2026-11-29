@@ -38,6 +38,13 @@ Hai ca kiểm tra bật công cụ thực thi chung của harness để chạy l
 
 `report` pass khi câu trả lời cuối có các nhãn `Done`, `Evidence`, `Not verified` và `Needs your decision`, mỗi nhãn ở đầu dòng và theo sau là `:` (in đậm hay không đều được). `check.py` của mỗi case in tiêu chí dưới dạng JSON; `check.py` bị lỗi, quá thời gian hoặc in thứ khác được tính là một tiêu chí fail tên `check.py`.
 
+Bộ chấm review tách vị trí khỏi nội dung. Ca pip nhận mô tả tiếng Anh và tiếng Việt, nhưng vẫn yêu cầu
+finding nghiêm trọng nằm trong range của production file; chỉ trích test file không được tính điểm.
+Tiêu chí tên label của WAF cần trường tên label, không chỉ `LabelMatchStatement` đứng cạnh lỗi kiểu dữ liệu.
+Mỗi claim hoặc fix phải tự mô tả đủ trường và lỗi; không ghép hai nửa rời nhau để cộng điểm.
+Khi sửa grader, chấm lại replies đã lưu thành record riêng và giữ grades gốc; không âm thầm thay baseline
+hoặc kết luận reviewer đã tốt lên.
+
 ## Đọc kết quả
 
 ```text
