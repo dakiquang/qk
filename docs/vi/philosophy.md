@@ -26,7 +26,7 @@ Mọi báo cáo kết thúc bằng bốn dòng theo đúng thứ tự: **Đã l�
 | Làm | [cook](skills/qk-cook.md), [plan](skills/qk-plan.md) (create, revise), [release-notes](skills/qk-release-notes.md) |
 | Kiểm | [test](skills/qk-test.md), [plan](skills/qk-plan.md) (audit), [debug](skills/qk-debug.md), [dogfood](skills/qk-dogfood.md) |
 | Chuyển giao việc, không chuyển quyền | [handoff](skills/qk-handoff.md), [agent-coord](skills/qk-agent-coord.md) |
-| Thực thi quyền bạn đã cấp | [commit](skills/qk-commit.md), [prefs](skills/qk-prefs.md) |
+| Thực thi quyền bạn đã cấp | [commit](skills/qk-commit.md), [prefs](skills/qk-prefs.md), [morning](skills/qk-morning.md) (chỉ ghi lựa chọn bạn nói ra) |
 
 Skill không gọi nhau; mỗi skill nêu lệnh tiếp theo để bạn tự quyết có chạy hay không.
 

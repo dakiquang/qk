@@ -38,7 +38,7 @@ Phần lớn bộ kit giúp AI tự làm được nhiều hơn. qk trả lại c
 
 - **Tách ba vai: làm, kiểm, quyết.** Bên làm không là bên kiểm cuối cùng của việc mình làm, và quyền commit, merge hay phát hành thuộc về bạn.
 - **Bằng chứng, không lời khẳng định.** Báo cáo tách điều đã thấy khỏi điều mới chỉ nghe nói, và nói rõ phần chưa kiểm. Mọi báo cáo kết thúc bằng Đã làm, Bằng chứng, Chưa kiểm chứng, Cần bạn quyết định.
-- **Vừa đủ.** Chỉ kiểm điều có thể làm đổi quyết định, mỗi điều một lần; không có pipeline bắt buộc; mười hai skill, khoảng 50 KB, không nạp gì cho tới khi bạn gọi skill.
+- **Vừa đủ.** Chỉ kiểm điều có thể làm đổi quyết định, mỗi điều một lần; không có pipeline bắt buộc; mười ba skill, khoảng 50 KB, không nạp gì cho tới khi bạn gọi skill.
 
 Đọc [triết lý](docs/vi/philosophy.md) để biết mỗi nguyên tắc nghĩa là gì và không có nghĩa là gì. [So sánh các kit](docs/vi/evidence.md#so-sánh-các-kit) chạy cùng bộ bài đo với không kit, Superpowers và qk.
 

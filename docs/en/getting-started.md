@@ -142,7 +142,7 @@ git -C ~/src/qk pull
 With `npx skills`, remove the qk skills by name:
 
 ```bash
-npx skills remove -g -y qk-agent-coord qk-brainstorm qk-commit qk-cook qk-debug qk-dogfood qk-handoff qk-plan qk-prefs qk-release-notes qk-research qk-test
+npx skills remove -g -y qk-agent-coord qk-brainstorm qk-commit qk-cook qk-debug qk-dogfood qk-handoff qk-morning qk-plan qk-prefs qk-release-notes qk-research qk-test
 ```
 
 With a manual install, remove only links you have verified point at your qk clone, never the whole skills directory. For example, inspect one link:

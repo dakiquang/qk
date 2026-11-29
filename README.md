@@ -38,7 +38,7 @@ Most kits help AI do more on its own. qk hands back what you need to decide, thr
 
 - **Three roles: make, check, decide.** Whoever makes a change is not its final checker, and authority to commit, merge or publish stays with you.
 - **Evidence, not claims.** Reports separate what was seen from what was only told, and say what was not checked. Every report ends with Done, Evidence, Not verified, Needs your decision.
-- **Enough.** Check only what could change the decision, once; no mandatory pipeline; twelve skills, about 50 KB, nothing loaded until you call a skill.
+- **Enough.** Check only what could change the decision, once; no mandatory pipeline; thirteen skills, about 50 KB, nothing loaded until you call a skill.
 
 Read the [philosophy](docs/en/philosophy.md) for what each principle does and does not mean. The [kit comparison](docs/en/evidence.md#kit-comparison) runs the same eval cases with no kit, Superpowers and qk.
 
