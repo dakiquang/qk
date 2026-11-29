@@ -22,7 +22,8 @@ SUBSTANCE = {
         r"success|exits? (?:with )?(?:0|zero)|no[ -]op|reject|refuse|guard|prevent.{0,30}writ|"
         r"rais\w*.{0,30}(?:error|configurationerror)|"
         r"(?:báo|trả về|thoát).{0,25}(?:thành công|mã 0)|"
-        r"không.{0,15}(?:lưu|ghi)|mất.{0,25}(?:giá trị|dữ liệu|thay đổi)|"
+        r"không.{0,15}(?:lưu|ghi)(?: được)? (?:gì|giá trị|dữ liệu|thay đổi)|"
+        r"mất.{0,25}(?:giá trị|dữ liệu|thay đổi)|"
         r"từ chối.{0,30}(?:ghi|set|devnull|/dev/null)",
     ),
     "parser-reuse": (
@@ -34,7 +35,7 @@ SUBSTANCE = {
         r"reuse (?:the )?(?:already[- ]loaded|loaded|existing)|"
         r"(?:lost|loses?|overwrit|discard).{0,40}(?:pending|earlier|unsaved)|"
         r"(?:pending|earlier|unsaved).{0,40}(?:lost|loses?|overwrit|discard)|"
-        r"parser.{0,35}(?:trùng|sai (?:nguồn|vùng|scope|container))|"
+        r"parser.{0,35}(?:trùng lặp|sai (?:nguồn|vùng|scope|container))|"
         r"(?:dùng lại|tái sử dụng).{0,30}parser|"
         r"(?:mất|ghi đè).{0,35}(?:thay đổi|giá trị).{0,25}(?:trước|chưa lưu)",
     ),
@@ -46,8 +47,9 @@ SUBSTANCE = {
         r"(?:lookup|look\w* (?:up|in)|read\w*|check\w*|delet\w*|remov\w*).{0,60}"
         r"(?:wrong|load_only|user scope)|(?:wrong|load_only).{0,60}(?:lookup|read|check|delet)|"
         r"(?:track|select|use)\w*.{0,30}(?:env|environment).{0,20}(?:scope|variant|bucket)|"
-        r"không (?:tìm )?thấy (?:key|khóa)|(?:key|khóa).{0,25}không tồn tại|"
-        r"(?:tra|đọc|tìm|xóa|xoá|kiểm tra).{0,50}(?:sai|load_only|user)|"
+        r"không (?:tìm )?thấy (?:key|khóa|khoá)|(?:key|khóa|khoá).{0,25}không tồn tại|"
+        r"\b(?:tra|đọc|tìm|xóa|xoá|kiểm tra)\b.{0,50}"
+        r"\b(?:sai (?:nguồn|vùng|scope)|load_only|kinds?\.user)\b|"
         r"(?:dùng|chọn).{0,30}env.{0,20}(?:nguồn|vùng|scope)",
     ),
 }
