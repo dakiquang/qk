@@ -16,6 +16,8 @@ All notable changes to this project are documented here. The format follows
 - Review graders no longer credit WAF label-name validation from unrelated label-match/type wording or
   disconnected claim/fix fragments. Pip review grading also recognizes Vietnamese defect descriptions while
   retaining the existing serious-severity, production-file and line-range requirements.
+- Pip review grading rejects Vietnamese parser-name collisions phrased as "trùng với tên" without losing
+  repeated-parser creation descriptions.
 
 ## [0.12.0] - 2026-11-27
 

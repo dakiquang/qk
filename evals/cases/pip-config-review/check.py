@@ -36,8 +36,8 @@ SUBSTANCE = {
         r"(?:lost|loses?|overwrit|discard).{0,40}(?:pending|earlier|unsaved)|"
         r"(?:pending|earlier|unsaved).{0,40}(?:lost|loses?|overwrit|discard)|"
         r"parser.{0,35}(?:trùng lặp|sai (?:nguồn|vùng|scope|container))|"
-        r"\b(?:mỗi|nhiều) lần\b.{0,35}\b(?:tạo|thêm)\b.{0,15}parser trùng\b(?!\s+tên\b)|"
-        r"\b(?:tạo|thêm)\b.{0,15}parser trùng\b(?!\s+tên\b).{0,35}\b(?:mỗi|nhiều) lần\b|"
+        r"\b(?:mỗi|nhiều) lần\b.{0,35}\b(?:tạo|thêm)\b.{0,15}parser trùng\b(?!\s+(?:với\s+)?tên\b)|"
+        r"\b(?:tạo|thêm)\b.{0,15}parser trùng\b(?!\s+(?:với\s+)?tên\b).{0,35}\b(?:mỗi|nhiều) lần\b|"
         r"(?:dùng lại|tái sử dụng).{0,30}parser|"
         r"(?:mất|ghi đè).{0,35}(?:thay đổi|giá trị).{0,25}(?:trước|chưa lưu)",
     ),
