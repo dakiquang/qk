@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-01
+
 ### Changed
 
 - Clarify manual recovery: empty process/file searches do not prove child writers have exited; inspect known
