@@ -79,6 +79,7 @@ class ContractTests(unittest.TestCase):
         actual = self.json("contract", "--json")
         self.assert_keeps_fields(actual, sample)
         self.assertEqual(actual["contract"], sample["contract"])
+        self.assertEqual(actual["qk"], sample["qk"])
         self.assertEqual(sorted(set(sample["commands"]) - set(actual["commands"])), [])
         self.assertRegex(actual["qk"], r"^\d+\.\d+\.\d+$")
 
