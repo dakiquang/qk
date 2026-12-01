@@ -18,6 +18,8 @@ All notable changes to this project are documented here. The format follows
   retaining the existing serious-severity, production-file and line-range requirements.
 - Pip review grading rejects Vietnamese parser-name collisions phrased with "trùng với tên hàm/biến" while
   retaining repeated-parser creation and same-file descriptions.
+- CLI and contract tests pin `QK_RUN_STATE_DIR` to their temporary directory, so running them from inside a
+  `qk-run` stage no longer reads that runner's real runs and fails status, brief and sync tests.
 
 ## [0.12.0] - 2026-11-27
 

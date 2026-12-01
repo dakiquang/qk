@@ -51,8 +51,10 @@ class ContractTests(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
+        # Pin every state root, so an inherited QK_RUN_STATE_DIR cannot point the runner at real runs.
         environment = mock.patch.dict(os.environ, {"QK_STATE_DIR": str(self.root / "ledger"),
-                                                  "XDG_STATE_HOME": str(self.root / "state")})
+                                                  "XDG_STATE_HOME": str(self.root / "state"),
+                                                  "QK_RUN_STATE_DIR": str(self.root / "state" / "qk-run")})
         environment.start()
         self.addCleanup(environment.stop)
 
