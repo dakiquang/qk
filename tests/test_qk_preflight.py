@@ -1,5 +1,4 @@
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -9,10 +8,10 @@ from pathlib import Path
 
 
 SCRIPT = Path(__file__).resolve().parent.parent / "skills" / "qk-commit" / "scripts" / "qk_preflight.py"
-TOKEN_RE = re.compile(r"(ghp_|github_pat_|gho_)[A-Za-z0-9_]{8,}")
 if str(SCRIPT.parent) not in sys.path:
     sys.path.insert(0, str(SCRIPT.parent))
 import qk_preflight  # noqa: E402
+TOKEN_RE = qk_preflight.SECRET_RE
 
 
 class IdentityCLI(unittest.TestCase):
@@ -171,6 +170,30 @@ class IdentityReport(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(report.splitlines(), table + [
             "SSH origin | Push uses your SSH key; this API check does not verify which account that key belongs to."])
+
+
+class SecretPattern(unittest.TestCase):
+    # Every token here is built from pieces so this file never holds a secret-shaped string.
+    PREFIXES = ("ghp_", "github_pat_", "gho_", "sk-" + "ant-", "sk-" + "proj-", "AK" + "IA", "xo" + "xb-", "xo" + "xp-")
+
+    def test_each_token_family_is_redacted(self):
+        for prefix in self.PREFIXES:
+            token = prefix + "A" * 12
+            self.assertEqual(qk_preflight.SECRET_RE.sub("[redacted]", f"err {token} end"), "err [redacted] end", prefix)
+
+    def test_token_glued_to_a_word_character_is_still_redacted(self):
+        token = "ghp_" + "A" * 12
+        for text in ("x_" + token, "line\\n" + token):
+            self.assertNotIn(token, qk_preflight.SECRET_RE.sub("[redacted]", text), text)
+
+    def test_short_or_bare_prefixes_are_left_alone(self):
+        for text in ("AK" + "IA", "sk-" + "ant-" + "abc", "plain text"):
+            self.assertIsNone(qk_preflight.SECRET_RE.search(text), text)
+
+    def test_runner_shares_the_same_pattern(self):
+        sys.path.insert(0, str(SCRIPT.parents[3] / "scripts"))
+        import qk_run  # noqa: E402
+        self.assertIs(qk_run.SECRET_RE, qk_preflight.SECRET_RE)
 
 
 if __name__ == "__main__":

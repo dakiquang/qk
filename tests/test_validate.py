@@ -35,6 +35,18 @@ class ReportContract(unittest.TestCase):
         self.assertEqual(done.returncode, 1)
         self.assertIn("qk-cook", done.stdout)
 
+    def test_anthropic_key_fails_as_a_secret(self):
+        token = "sk-" + "ant-" + "A" * 12
+        done = self.run_on(lambda text: text + "\n" + token + "\n")
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("looks like a secret", done.stdout)
+
+    def test_github_oauth_token_fails_as_a_secret(self):
+        token = "gho_" + "A" * 12
+        done = self.run_on(lambda text: text + "\n" + token + "\n")
+        self.assertEqual(done.returncode, 1)
+        self.assertIn("looks like a secret", done.stdout)
+
     def test_earlier_example_label_still_passes(self):
         example = "## Report\n\n```text\n**Evidence**: example\n```\n"
         self.assertEqual(self.run_on(lambda text: text.replace("## Report\n", example, 1)).returncode, 0)

@@ -66,6 +66,20 @@ class Agent:
         return result(), None
 
 
+class SlugTest(unittest.TestCase):
+    def test_vietnamese_letters_survive_without_diacritics(self):
+        cases = {
+            "Thêm nút xuất CSV cho báo cáo đơn hàng": "them-nut-xuat-csv-cho-bao-cao-don-hang",
+            "Đăng nhập bằng Google": "dang-nhap-bang-google",
+            "Sửa lỗi ĐĂNG KÝ": "sua-loi-dang-ky",
+            "Add CSV export": "add-csv-export",
+            "!!!": "task",
+            "導出": "task",
+        }
+        for text, slug in cases.items():
+            self.assertEqual(qk_run.slugify(text), slug, text)
+
+
 class RunnerTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

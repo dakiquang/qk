@@ -16,7 +16,8 @@ ALLOWED_FIELDS = {"name", "description", "disable-model-invocation"}
 NAME_RE = re.compile(r"^qk-[a-z0-9]+(-[a-z0-9]+)*$")
 LINK_RE = re.compile(r"\]\((?!https?:|mailto:|#)([^)#\s]+)")
 PERSONAL_RE = re.compile("/" + "Users/|/" + r"home/[a-z]")
-SECRET_RE = re.compile(r"\b(ghp_|github_pat_|sk-ant-|sk-proj-|AKIA|xox[bp]-)[A-Za-z0-9_-]{8,}")
+sys.path.insert(0, str(ROOT / "skills" / "qk-commit" / "scripts"))
+from qk_preflight import SECRET_RE  # noqa: E402  (the one secret pattern; qk_run shares it too)
 REPORT_LABELS = ("**Done**", "**Evidence**", "**Not verified**", "**Needs your decision**")
 DESCRIPTION_BLOCKS = {">", ">-", "|", "|-"}
 SELF = Path(__file__).resolve()

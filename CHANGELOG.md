@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Tasks written with Vietnamese diacritics now give readable slugs and branch names (accents dropped, `đ` becomes `d`) instead of losing letters. Existing runs and jobs keep their stored slug.
+- `qk-commit` reports and the `qk-run` drain log now redact Anthropic, OpenAI, AWS and Slack keys as well as GitHub tokens; `validate.py` shares the same pattern and now also flags `gho_` tokens.
+
 ## [0.12.1] - 2026-12-01
 
 ### Changed
