@@ -25,6 +25,7 @@ import subprocess
 import sys
 import threading
 import time
+import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -766,6 +767,9 @@ def skill(name):
 
 
 def slugify(text):
+    # Drop diacritics so Vietnamese keeps its letters; NFKD does not split đ/Đ, so map them first.
+    text = unicodedata.normalize("NFKD", text.replace("đ", "d").replace("Đ", "D"))
+    text = "".join(char for char in text if not unicodedata.combining(char))
     slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return (slug[:40].rstrip("-") or "task")
 
