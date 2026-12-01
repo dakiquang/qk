@@ -8,7 +8,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 
-SECRET_RE = re.compile(r"(ghp_|github_pat_|gho_)[A-Za-z0-9_]{8,}")
+# The one secret pattern in qk: qk_run and scripts/validate.py import it. No leading \b, so a token glued to a
+# word character (x_ghp_..., a literal \n before it) is still caught; over-redacting is the safer side.
+SECRET_RE = re.compile(r"(ghp_|github_pat_|gho_|sk-ant-|sk-proj-|AKIA|xox[bp]-)[A-Za-z0-9_-]{8,}")
 ACCOUNT_RE = re.compile(r"Logged in to github\.com account\s+([^\s(]+)")
 
 
