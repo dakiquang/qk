@@ -69,6 +69,7 @@ class AgentCliTests(unittest.TestCase):
         self.assertIn(qk_run.RESULT_CONTRACT, prompt)
         self.assertTrue(prompt.endswith(qk_run.time_note(qk_run.DEFAULT_TIMEOUT)))
         self.assertIn("stopped after 30 minutes", prompt)
+        self.assertIn("stopped after 179 seconds", qk_run.time_note(179))
         self.assertNotIn(qk_run.NO_GIT, prompt)
         self.turn("--timeout", "90")
         self.assertIn("stopped after 90 seconds", self.prompt_file.read_text())

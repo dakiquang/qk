@@ -13,7 +13,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
-- Claude agent turns (`qk-run`, `qk agent run`, `qk eval`) now load only project settings (`--setting-sources project`). Your `~/.claude/CLAUDE.md`, rules, hooks and plugins no longer reach the agent; before, they changed its reply language, failed the eval `report` criterion and added tokens to every turn.
+- Claude agent turns (`qk-run`, `qk agent run`, `qk eval`) now load only project settings (`--setting-sources project`). Your `~/.claude/CLAUDE.md`, rules, hooks and plugins no longer reach the agent; before, they changed its reply language, failed the eval `report` criterion and added tokens to every turn. The rest of `~/.claude/settings.json` no longer applies either: a spec without a model (`claude:`) now runs Claude Code's default model instead of your settings' `model`, and provider settings in its `env` must be exported in the shell.
 
 ## [0.12.2] - 2026-12-01
 

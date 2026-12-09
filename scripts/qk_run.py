@@ -566,7 +566,7 @@ def pump(stream, put, stop):
 
 def time_note(timeout):
     """The line that tells an agent when its turn is stopped, so it can pace its work."""
-    limit = f"{timeout // 60} minutes" if timeout >= 120 else f"{timeout} seconds"
+    limit = f"{timeout // 60} minutes" if timeout >= 120 and timeout % 60 == 0 else f"{timeout} seconds"
     return f"This turn is stopped after {limit}; plan your work to finish and report within that time."
 
 
