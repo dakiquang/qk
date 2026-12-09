@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Every agent turn from `qk-run`, `qk eval` and `qk agent run` now ends with a line stating when the turn is stopped, so the agent can pace its work. `qk agent run --no-result-contract` still sends the prompt without it.
+- The planning prompt asks for the `qk-verify` block and says why, instead of an emphatic "MUST".
+
 ## [0.12.2] - 2026-12-01
 
 ### Fixed

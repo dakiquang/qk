@@ -39,7 +39,7 @@ qk agent run --spec RUNTIME:MODEL --cwd DIR (--write | --read-only)
              [--events FILE] [--json]   < prompt
 ```
 
-- Prompt đọc từ stdin. qk nối thêm hợp đồng kết quả (khối `qk-result`), và với `--write` thì nối thêm luật không chạm git và luật dọn file; hai cờ `--no-…` tắt việc nối. `--lessons` nối các lesson đang bật và đã đo cho giai đoạn đó.
+- Prompt đọc từ stdin. qk nối thêm hợp đồng kết quả (khối `qk-result`) kèm một dòng báo khi nào lượt bị dừng, và với `--write` thì nối thêm luật không chạm git và luật dọn file; hai cờ `--no-…` tắt việc nối. `--lessons` nối các lesson đang bật và đã đo cho giai đoạn đó.
 - Cô lập giống runner: không nạp skill của người dùng; lượt `--read-only` không có MCP trừ server nêu trong `--read-only-mcp`, gọi server khác thì lượt dừng với `blocked`.
 - Mỗi lượt có thư mục tạm riêng (home riêng của Codex, file câu trả lời cuối), bị xoá khi lượt kết thúc, nên hai lượt chạy cùng lúc không dùng chung gì. `--cwd` và `--add-dir` được đổi thành đường dẫn tuyệt đối trước.
 - SIGTERM dừng nhóm tiến trình của agent, xoá thư mục tạm và báo `blocked` với mã thoát 2.
