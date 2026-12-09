@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-09
+
 ### Changed
 
 - Every agent turn from `qk-run`, `qk eval` and `qk agent run` now ends with a line stating when the turn is stopped, so the agent can pace its work. `qk agent run --no-result-contract` still sends the prompt without it.
