@@ -67,7 +67,7 @@ Khi agent chạy, runner in mỗi thao tác công cụ của nó thành một d�
 
 Agent không nạp các skill bạn cài toàn cục; runner vẫn chỉ cho agent skill qk cần dùng bằng đường dẫn. Bước chỉ đọc (lập plan và review) còn chạy không có MCP:
 
-- **Claude**: mọi bước có `--disable-slash-commands`. Bước chỉ đọc có thêm `--strict-mcp-config` không kèm config, nên không MCP server nào khởi động; `--read-only-mcp` bỏ cờ này. Bước ghi giữ cấu hình MCP của bạn.
+- **Claude**: mọi bước có `--disable-slash-commands` và `--setting-sources project`, nên cấu hình người dùng trong `~/.claude` (CLAUDE.md, rules, hook, plugin) không tới agent; `.claude/settings.json` của repo vẫn áp dụng. Bước chỉ đọc có thêm `--strict-mcp-config` không kèm config, nên không MCP server nào khởi động; `--read-only-mcp` bỏ cờ này. Bước ghi giữ cấu hình MCP của bạn.
 - **omp**: mọi bước có `--no-skills --no-extensions --no-rules`; file ngữ cảnh của repo như `AGENTS.md` vẫn được nạp. omp không tắt trước được MCP, nên chốt chặn bên dưới dừng nó.
 - **Codex**: mỗi run có một home riêng, `<thư mục run>/codex-home`, tạo ở lượt Codex đầu tiên và dùng lại về sau. Codex chạy với `HOME=<thư mục run>/codex-home` và `CODEX_HOME=<thư mục run>/codex-home/.codex`. `config.toml` trong đó chỉ giữ các dòng `model` và `model_reasoning_effort` ở cấp cao nhất của cấu hình thật (`$CODEX_HOME`, mặc định `~/.codex`) và tắt plugin, plugin từ xa và apps (nếu không, home mới sẽ tải các plugin được tuyển chọn của tài khoản cùng skill của chúng), còn `auth.json` là symlink tới file thật, nên Codex vẫn đăng nhập nhưng không thấy skill hay MCP server của người dùng. `UV_CACHE_DIR` và `UV_PYTHON_INSTALL_DIR` trỏ về chỗ quen thuộc của uv trong home thật, trừ khi bạn đã đặt chúng.
 

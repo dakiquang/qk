@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Claude agent turns (`qk-run`, `qk agent run`, `qk eval`) now load only project settings (`--setting-sources project`). Your `~/.claude/CLAUDE.md`, rules, hooks and plugins no longer reach the agent; before, they changed its reply language, failed the eval `report` criterion and added tokens to every turn.
+
 ## [0.12.2] - 2026-12-01
 
 ### Fixed

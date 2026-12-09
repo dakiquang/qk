@@ -262,6 +262,10 @@ def codex_home(directory):
     return home
 
 
+# Claude loads only the repository's own settings: no user CLAUDE.md, rules, hooks or plugins from ~/.claude.
+CLAUDE_SETTING_SOURCES = ("--setting-sources", "project")
+
+
 def agent_command(spec, write, cwd, extra_dirs, read_only_mcp=(), claude_skills=None):
     """Command line, last-message file (Codex) and environment (None = inherit) for one agent turn.
 
@@ -269,7 +273,7 @@ def agent_command(spec, write, cwd, extra_dirs, read_only_mcp=(), claude_skills=
     `claude_skills` replaces Claude's `--disable-slash-commands` (used by qk_eval to compare kits on one base)."""
     runtime, model = parse_spec(spec)
     if runtime == "claude":
-        skills = ["--disable-slash-commands"] if claude_skills is None else list(claude_skills)
+        skills = ["--disable-slash-commands", *CLAUDE_SETTING_SOURCES] if claude_skills is None else list(claude_skills)
         cmd = ["claude", "-p", "--output-format", "stream-json", "--verbose", *skills,
                "--permission-mode", "acceptEdits" if write else "plan"]
         if write:
