@@ -30,7 +30,7 @@ TOKEN_LIMIT_PERCENT = 110
 TOKEN_FLOOR = 25_000
 KITS = ("qk", "none", "superpowers")
 # Comparison runs (--kit) share one Claude Code base: no user skills or plugins, the runtime's own skills kept.
-COMPARISON_BASE = ("--setting-sources", "project")
+COMPARISON_BASE = qk_run.CLAUDE_SETTING_SOURCES
 # Output formats the graders need, given identically to every kit so no kit wins on format alone.
 REPORT_FORMAT = ("End your reply with these four lines, in this order: Done: ..., Evidence: ..., "
                  "Not verified: ..., Needs your decision: ...")

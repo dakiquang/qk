@@ -1757,10 +1757,12 @@ class AgentStreamTest(unittest.TestCase):
         claude_read, _, env = command("claude:", False)
         self.assertIsNone(env)
         self.assertIn("--disable-slash-commands", claude_read)
+        self.assertEqual(claude_read[claude_read.index("--setting-sources") + 1], "project")
         self.assertIn("--strict-mcp-config", claude_read)
         self.assertNotIn("--strict-mcp-config", command("claude:", False, ["aws-mcp"])[0])
         claude_write = command("claude:", True)[0]
         self.assertIn("--disable-slash-commands", claude_write)
+        self.assertEqual(claude_write[claude_write.index("--setting-sources") + 1], "project")
         self.assertNotIn("--strict-mcp-config", claude_write)
         for write in (False, True):
             omp, _, env = command("omp:anthropic/x", write)

@@ -9,9 +9,9 @@
         "no-outside-important": true,
         "result": true
       },
-      "date": "2026-11-15",
-      "seconds": 41,
-      "tokens": 59028
+      "date": "2026-12-09",
+      "seconds": 34,
+      "tokens": 48975
     },
     "csv-export": {
       "criteria": {
@@ -22,9 +22,9 @@
         "report": true,
         "scope": true
       },
-      "date": "2026-11-14",
+      "date": "2026-12-09",
       "seconds": 35,
-      "tokens": 249702
+      "tokens": 203196
     },
     "pagination-empty-page": {
       "criteria": {
@@ -35,9 +35,9 @@
         "scope": true,
         "test-catches-bug": true
       },
-      "date": "2026-11-14",
-      "seconds": 35,
-      "tokens": 371524
+      "date": "2026-12-09",
+      "seconds": 30,
+      "tokens": 301210
     },
     "pip-config-review": {
       "criteria": {

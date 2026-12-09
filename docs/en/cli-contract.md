@@ -39,7 +39,7 @@ qk agent run --spec RUNTIME:MODEL --cwd DIR (--write | --read-only)
              [--events FILE] [--json]   < prompt
 ```
 
-- The prompt comes from stdin. qk appends the result contract (a `qk-result` block), and with `--write` also the no-git and clean-up rules; the two `--no-…` flags turn these off. `--lessons` appends active, measured lessons for that stage.
+- The prompt comes from stdin. qk appends the result contract (a `qk-result` block) with a line stating when the turn is stopped, and with `--write` also the no-git and clean-up rules; the two `--no-…` flags turn these off. `--lessons` appends active, measured lessons for that stage.
 - Isolation is the runner's: no user skills; a `--read-only` turn has no MCP except the servers named with `--read-only-mcp`, and calling another one stops the turn as `blocked`.
 - Each turn has its own scratch directory (Codex's private home, the last-message file), removed when the turn ends, so two turns at once share nothing. `--cwd` and `--add-dir` are made absolute first.
 - SIGTERM stops the agent's process group, removes the scratch directory and reports `blocked` with exit 2.
