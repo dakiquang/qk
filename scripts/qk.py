@@ -217,7 +217,7 @@ def _agent_run(args):
                 args.spec, "\n".join(parts), cwd, args.write, timeout, [scratch, *extra_dirs],
                 events=Path(args.events) if args.events else scratch / "events.jsonl",
                 progress=lambda message: print(_text(message), file=sys.stderr, flush=True),
-                read_only_mcp=args.read_only_mcp)
+                read_only_mcp=args.read_only_mcp, with_time_note=not args.no_result_contract)
             if not args.no_result_contract:
                 result = runner.read_result(text)
                 status = result["status"]
