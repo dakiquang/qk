@@ -86,7 +86,10 @@ class RepoLocalGitEnvTest(unittest.TestCase):
         self.addCleanup(environment.stop)
 
     def test_each_entry_point_drops_the_outer_repository(self):
-        sys.path.insert(0, str(Path(qk_run.__file__).parent))
+        scripts = str(Path(qk_run.__file__).parent)
+        if scripts not in sys.path:
+            sys.path.insert(0, scripts)
+            self.addCleanup(sys.path.remove, scripts)
         import qk  # noqa: E402
         import qk_eval  # noqa: E402
         for main in (qk.main, qk_run.main, qk_eval.main):
