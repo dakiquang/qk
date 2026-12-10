@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-10
+
 ### Fixed
 
 - `qk`, `qk-run` and `qk eval` drop git's repository-local variables (`GIT_DIR`, `GIT_INDEX_FILE`, `GIT_CONFIG_PARAMETERS`, …, as `git rev-parse --local-env-vars` lists them) at start, so git, agents, verification checks and gh act on their own worktree even when started from a git hook. Git configuration passed through those variables no longer reaches child commands; `GIT_SSH_COMMAND`, `GH_TOKEN` and other variables pass through.
