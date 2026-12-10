@@ -1671,6 +1671,7 @@ def cmd_abort(args):
 
 
 def main(argv=None):
+    qk_ledger.drop_repo_local_git_env()
     parser = argparse.ArgumentParser(prog="qk-run", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
     start = sub.add_parser("start", help="start a run and stop at plan approval")

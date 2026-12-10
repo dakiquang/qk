@@ -66,6 +66,47 @@ class Agent:
         return result(), None
 
 
+class RepoLocalGitEnvTest(unittest.TestCase):
+    """From inside a git hook, GIT_DIR and friends point at the outer repository; child commands must use their cwd."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        self.repos = {}
+        for name in ("a", "b"):
+            repo = self.repos[name] = root / name
+            run(root, "git", "init", "-q", str(repo))
+            run(repo, "git", "-c", "user.email=t@example.invalid", "-c", "user.name=t",
+                "commit", "-q", "--allow-empty", "-m", "commit " + name)
+        outer = self.repos["b"] / ".git"
+        environment = mock.patch.dict(os.environ, {"GIT_DIR": str(outer), "GIT_INDEX_FILE": str(outer / "index"),
+                                                   "GIT_SSH_COMMAND": "ssh -o BatchMode=yes"})
+        environment.start()
+        self.addCleanup(environment.stop)
+
+    def test_each_entry_point_drops_the_outer_repository(self):
+        sys.path.insert(0, str(Path(qk_run.__file__).parent))
+        import qk  # noqa: E402
+        import qk_eval  # noqa: E402
+        for main in (qk.main, qk_run.main, qk_eval.main):
+            os.environ["GIT_DIR"] = str(self.repos["b"] / ".git")
+            with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+                main(["--help"])
+            # assertNotIn would print the whole environment, secrets included, on failure.
+            self.assertFalse("GIT_DIR" in os.environ, main.__module__)
+            self.assertEqual(os.environ["GIT_SSH_COMMAND"], "ssh -o BatchMode=yes")
+
+    def test_git_and_verification_act_on_their_cwd_after_the_drop(self):
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+            qk_run.main(["--help"])
+        a = self.repos["a"]
+        self.assertEqual(Path(qk_run.sh(["git", "rev-parse", "--absolute-git-dir"], a).stdout.strip()).resolve(),
+                         (a / ".git").resolve())
+        shell = subprocess.run("git log -1 --format=%s", shell=True, cwd=str(a), capture_output=True, text=True)
+        self.assertEqual(shell.stdout.strip(), "commit a")
+
+
 class SlugTest(unittest.TestCase):
     def test_vietnamese_letters_survive_without_diacritics(self):
         cases = {

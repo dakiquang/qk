@@ -418,6 +418,7 @@ def measure_lesson(lesson_id, spec, timeout):
 
 
 def main(argv=None):
+    qk_ledger.drop_repo_local_git_env()
     parser = argparse.ArgumentParser(prog="qk-eval", description=__doc__.splitlines()[0])
     which = parser.add_mutually_exclusive_group(required=True)
     which.add_argument("--skill", help="run every case of this skill (or runner-review)")
