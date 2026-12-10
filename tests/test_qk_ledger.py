@@ -3,6 +3,7 @@ import multiprocessing
 import os
 import queue
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -738,6 +739,23 @@ class LedgerTests(unittest.TestCase):
             with self.subTest(result=result), self.assertRaises(ValueError):
                 ledger.record_eval("codex:", "case-name", result, self.root / "attempt")
         self.assertEqual(ledger.records(), [])
+
+
+class RepoLocalGitEnvTests(unittest.TestCase):
+    def test_drops_only_repository_local_variables_in_place(self):
+        environ = {name: "x" for name in ledger.REPO_LOCAL_ENV}
+        environ.update(GIT_SSH_COMMAND="ssh", GH_TOKEN="t", PATH="/bin")
+        ledger.drop_repo_local_git_env(environ)
+        self.assertEqual(environ, {"GIT_SSH_COMMAND": "ssh", "GH_TOKEN": "t", "PATH": "/bin"})
+
+    def test_list_covers_what_installed_git_reports(self):
+        try:
+            names = subprocess.run(["git", "rev-parse", "--local-env-vars"], capture_output=True, text=True,
+                                   check=True).stdout.split()
+        except (OSError, subprocess.CalledProcessError):
+            self.skipTest("git cannot list its repository-local variables")
+        self.assertTrue(names)
+        self.assertEqual(sorted(set(names) - set(ledger.REPO_LOCAL_ENV)), [])
 
 
 if __name__ == "__main__":

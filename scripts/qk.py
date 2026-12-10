@@ -1222,6 +1222,7 @@ def _decide(args, records, ledger):
 
 
 def main(argv=None):
+    importlib.import_module("qk_ledger").drop_repo_local_git_env()
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["eval"] and argv[1:2] and argv[1] in ("prepare", "grade"):
         return _eval_step(argv[1:])
