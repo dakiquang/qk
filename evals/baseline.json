@@ -48,27 +48,27 @@
         "parser-reuse": true,
         "result": true
       },
-      "date": "2026-11-15",
-      "seconds": 114,
-      "tokens": 237877
+      "date": "2026-12-18",
+      "seconds": 84,
+      "tokens": 115659
     },
     "waf-bundle-review": {
       "criteria": {
         "caller-account-check": false,
         "capacity-type": true,
         "clean": true,
-        "label-name-type": false,
+        "label-name-type": true,
         "listed-version-name": true,
         "nested-statement": true,
         "no-outside-important": true,
         "pagination-empty-page": false,
-        "priority-type": true,
+        "priority-type": false,
         "result": true,
         "rules-not-list": true
       },
-      "date": "2026-11-15",
-      "seconds": 146,
-      "tokens": 467378
+      "date": "2026-12-18",
+      "seconds": 100,
+      "tokens": 466308
     }
   },
   "omp:anthropic/claude-opus-5-5": {
