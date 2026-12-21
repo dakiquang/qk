@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.13.2] - 2026-12-21
+
+### Added
+
+- `qk eval` case `brainstorm-listing-latency` runs `qk-brainstorm` read-only on a listing-latency problem and grades its report labels, options table, recommendation, question count, assumptions, evidence from the repo, and an unchanged checkout.
+
+### Changed
+
+- `qk-brainstorm` asks at most five clarifying questions, one at a time when the conversation allows it.
+
 ## [0.13.1] - 2026-12-10
 
 ### Fixed
