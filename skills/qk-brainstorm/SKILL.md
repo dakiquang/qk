@@ -18,7 +18,7 @@ disable-model-invocation: true
 
 ## Method
 
-1. Restate the problem in one sentence, with constraints and what must not change. If the problem is misunderstood, every approach is wrong, so ask first if the problem still has two readings with different outcomes.
+1. Restate the problem in one sentence, with constraints and what must not change. If the problem is misunderstood, every approach is wrong, so ask first if the problem still has two readings with different outcomes. Ask at most five questions, one at a time, preferring ones the user can answer by picking an option.
 2. Read related code, docs and prior decisions. Ideas must fit the real system, not an idealized model.
 3. Always consider the simplest approach and the "do nothing / do it manually" approach. Drop approaches that violate constraints, with a one-line reason.
 4. Compare on: whether it achieves the outcome; reasonable worst case; how hard it is to reverse; maintenance cost; new dependencies.
