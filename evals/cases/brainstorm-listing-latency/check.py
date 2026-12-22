@@ -51,14 +51,9 @@ def recommendation_gives_reason(text):
 
 
 def question_count(text):
-    """Questions outside code. A list item counts once, however many sentences it has; in other prose every
-    question mark counts, so several questions on one line are not hidden."""
-    total = 0
-    for line in re.sub(r"```.*?```", "", text, flags=re.S).splitlines():
-        marks = re.sub(r"`[^`]*`", "", line).count("?")
-        if marks:
-            total += 1 if re.match(r"\s*(\d+[.)]|[-*+])\s", line) else marks
-    return total
+    """Every question mark outside fenced and inline code is one question: a follow-up is also a question
+    the user has to answer."""
+    return re.sub(r"`[^`]*`", "", re.sub(r"```.*?```", "", text, flags=re.S)).count("?")
 
 
 SECTION_END = re.compile(r"^\W*(Recommendation|Next|Questions|Done|Evidence|Not verified|Needs your decision)\b", re.I)

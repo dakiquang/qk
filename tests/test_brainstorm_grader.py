@@ -16,9 +16,10 @@ class QuestionCountTests(unittest.TestCase):
         line = "Can we add an index? Can we cache? Can we page in SQL? Can we shard? Can we wait? Can we stage it?"
         self.assertEqual(check.question_count(line), 6)
 
-    def test_list_item_with_a_follow_up_is_one_question(self):
-        text = "1. Can listings be stale? If so, for how long?\n2. Is an index allowed?\n"
-        self.assertEqual(check.question_count(text), 2)
+    def test_follow_ups_count_in_list_items_and_continuation_lines(self):
+        text = "1. Can listings be stale? If so, for how long?\n2. Is an index allowed?\n   On every table?\n"
+        self.assertEqual(check.question_count(text), 4)
+        self.assertEqual(check.question_count("1. A? B? C? D? E? F?"), 6)
 
     def test_code_is_not_a_question(self):
         text = "```sql\nSELECT * FROM products WHERE category = ?\n```\nUse `WHERE id = ?` here.\n1. Is that fine?\n"
