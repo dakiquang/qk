@@ -1814,6 +1814,15 @@ class AgentStreamTest(unittest.TestCase):
             for flag in ("--no-skills", "--no-extensions", "--no-rules", "--wait-async"):
                 self.assertIn(flag, omp, (flag, write))
 
+    def test_claude_turns_exclude_the_user_instructions_found_above_the_repository(self):
+        # Claude Code also looks for .claude/ in every parent directory, so --setting-sources alone does not stop
+        # ~/.claude from loading when the worktree is under the home directory, as qk-run's own worktrees are.
+        user = Path.home() / ".claude"
+        for write in (False, True):
+            cmd = qk_run.agent_command("claude:", write, self.dir, [self.dir])[0]
+            settings = json.loads(cmd[cmd.index("--settings") + 1])
+            self.assertEqual(settings, {"claudeMdExcludes": [str(user / "CLAUDE.md"), str(user / "rules" / "**")]}, write)
+
     def test_claude_skills_replace_the_skill_isolation_flag(self):
         default = qk_run.agent_command("claude:", False, self.dir, [self.dir])[0]
         self.assertIn("--disable-slash-commands", default)

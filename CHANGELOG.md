@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Claude agent turns no longer load `~/.claude/CLAUDE.md` and `~/.claude/rules/` when the worktree is under your home directory, as `qk-run` worktrees are by default. Claude Code also reads `.claude/` in the parents of the working directory, so `--setting-sources project` (0.13.0) kept them out only for repositories elsewhere. qk now also passes `claudeMdExcludes` for those two paths.
+
 ## [0.13.2] - 2026-12-21
 
 ### Added
