@@ -1089,7 +1089,7 @@ class HarnessTest(unittest.TestCase):
             self.assertIn("no baseline for claude:x", out.getvalue())
         by_kit = dict(zip(("none", "superpowers", "qk"), [seen[i:i + 2] for i in (0, 2, 4)]))
         for kit, (alpha, rev) in by_kit.items():
-            expected = ["--setting-sources", "project"] + (["--plugin-dir", str(sp)] if kit == "superpowers" else [])
+            expected = list(qk_run.CLAUDE_ISOLATION) + (["--plugin-dir", str(sp)] if kit == "superpowers" else [])
             self.assertEqual(alpha[2], expected, kit)
             self.assertIn(qk_eval.REPORT_FORMAT, alpha[0], kit)
             self.assertEqual(alpha[1], True, kit)

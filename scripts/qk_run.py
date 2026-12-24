@@ -263,7 +263,10 @@ def codex_home(directory):
 
 
 # Claude loads only the repository's own settings: no user CLAUDE.md, rules, hooks or plugins from ~/.claude.
-CLAUDE_SETTING_SOURCES = ("--setting-sources", "project")
+# --setting-sources is not enough for CLAUDE.md and rules: Claude Code also reads .claude/ in the parents of the working
+# directory, so for a worktree under the home directory it finds ~/.claude again, as project instructions.
+CLAUDE_ISOLATION = ("--setting-sources", "project", "--settings", json.dumps(
+    {"claudeMdExcludes": [str(Path.home() / ".claude" / "CLAUDE.md"), str(Path.home() / ".claude" / "rules" / "**")]}))
 
 
 def agent_command(spec, write, cwd, extra_dirs, read_only_mcp=(), claude_skills=None):
@@ -273,7 +276,7 @@ def agent_command(spec, write, cwd, extra_dirs, read_only_mcp=(), claude_skills=
     `claude_skills` replaces Claude's `--disable-slash-commands` (used by qk_eval to compare kits on one base)."""
     runtime, model = parse_spec(spec)
     if runtime == "claude":
-        skills = ["--disable-slash-commands", *CLAUDE_SETTING_SOURCES] if claude_skills is None else list(claude_skills)
+        skills = ["--disable-slash-commands", *CLAUDE_ISOLATION] if claude_skills is None else list(claude_skills)
         cmd = ["claude", "-p", "--output-format", "stream-json", "--verbose", *skills,
                "--permission-mode", "acceptEdits" if write else "plan"]
         if write:
